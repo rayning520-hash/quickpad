@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>QuickPad - Free Online Notepad</title>
+  <meta name="description" content="A clean, fast online notepad. No signup, no ads cluttering, just write. Access anywhere.">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+    }
+  </script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+    
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+    }
+    
+    textarea:focus {
+      outline: none;
+    }
+    
+    .word-count {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-zinc-50 dark:bg-zinc-950 transition-colors">
+
+  <!-- Header -->
+  <header class="border-b border-zinc-200/50 dark:border-zinc-800/50 bg-white/80 dark:bg-zinc-900/80 backdrop-blur-md sticky top-0 z-50">
+    <div class="max-w-4xl mx-auto px-6 py-4 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <div class="w-9 h-9 rounded-lg bg-gradient-to-br from-teal-500 to-emerald-600 flex items-center justify-center">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
+          </svg>
+        </div>
+        <span class="text-lg font-bold text-zinc-900 dark:text-white">QuickPad</span>
+      </div>
+      <div class="flex items-center gap-4">
+        <button id="clearBtn" class="text-sm text-zinc-500 hover:text-zinc-700 dark:text-zinc-400 dark:hover:text-zinc-200 transition-colors">
+          Clear
+        </button>
+        <button id="copyBtn" class="text-sm text-zinc-500 hover:text-zinc-700 dark:text-zinc-400 dark:hover:text-zinc-200 transition-colors">
+          Copy
+        </button>
+        <button id="downloadBtn" class="text-sm text-zinc-500 hover:text-zinc-700 dark:text-zinc-400 dark:hover:text-zinc-200 transition-colors">
+          Download
+        </button>
+        <button id="toggleDark" class="p-2 rounded-lg hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-zinc-600 dark:text-zinc-400 dark:hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+          </svg>
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-zinc-400 hidden dark:block" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="max-w-4xl mx-auto px-6 py-8">
+    
+    <!-- Description -->
+    <div class="mb-8 text-center">
+      <h1 class="text-3xl font-bold text-zinc-900 dark:text-white mb-2">Free Online Notepad</h1>
+      <p class="text-zinc-500 dark:text-zinc-400">No signup. No ads. Just write.</p>
+    </div>
+
+    <!-- Text Area -->
+    <div class="relative">
+      <textarea 
+        id="notepad" 
+        class="w-full min-h-[500px] p-6 text-lg text-zinc-800 dark:text-zinc-200 bg-white dark:bg-zinc-900 rounded-2xl border border-zinc-200/50 dark:border-zinc-800/50 resize-none leading-relaxed placeholder:text-zinc-300 dark:placeholder:text-zinc-600"
+        placeholder="Start typing... Your text is saved in your browser. Nothing is sent to any server."
+        autofocus
+      ></textarea>
+    </div>
+
+    <!-- Word Count (floating) -->
+    <div class="word-count">
+      <div class="px-4 py-2 bg-white dark:bg-zinc-800 rounded-xl shadow-lg border border-zinc-200/50 dark:border-zinc-700/50 text-sm">
+        <span id="wordCount" class="font-medium text-zinc-700 dark:text-zinc-300">0</span>
+        <span class="text-zinc-400 dark:text-zinc-500"> words</span>
+        <span class="mx-2 text-zinc-200 dark:text-zinc-600">|</span>
+        <span id="charCount" class="font-medium text-zinc-700 dark:text-zinc-300">0</span>
+        <span class="text-zinc-400 dark:text-zinc-500"> chars</span>
+      </div>
+    </div>
+
+    <!-- Bottom Info -->
+    <div class="mt-8 text-center text-sm text-zinc-400 dark:text-zinc-500">
+      <p>Your text is stored locally in your browser. It is never uploaded or sent anywhere.</p>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-zinc-200/50 dark:border-zinc-800/50 py-8 mt-12">
+    <div class="max-w-4xl mx-auto px-6 text-center text-sm text-zinc-400 dark:text-zinc-500">
+      <p>QuickPad — Simple, fast, private.</p>
+    </div>
+  </footer>
+
+  <script>
+    // Elements
+    const notepad = document.getElementById('notepad');
+    const wordCountEl = document.getElementById('wordCount');
+    const charCountEl = document.getElementById('charCount');
+    const clearBtn = document.getElementById('clearBtn');
+    const copyBtn = document.getElementById('copyBtn');
+    const downloadBtn = document.getElementById('downloadBtn');
+    const toggleDark = document.getElementById('toggleDark');
+
+    // Load saved text
+    const savedText = localStorage.getItem('quickpad_text');
+    if (savedText) {
+      notepad.value = savedText;
+      updateCounts();
+    }
+
+    // Auto-save
+    notepad.addEventListener('input', () => {
+      localStorage.setItem('quickpad_text', notepad.value);
+      updateCounts();
+    });
+
+    // Word and character count
+    function updateCounts() {
+      const text = notepad.value.trim();
+      const words = text ? text.split(/\s+/).length : 0;
+      const chars = notepad.value.length;
+      wordCountEl.textContent = words.toLocaleString();
+      charCountEl.textContent = chars.toLocaleString();
+    }
+
+    // Clear
+    clearBtn.addEventListener('click', () => {
+      if (confirm('Clear all text?')) {
+        notepad.value = '';
+        localStorage.removeItem('quickpad_text');
+        updateCounts();
+      }
+    });
+
+    // Copy
+    copyBtn.addEventListener('click', () => {
+      navigator.clipboard.writeText(notepad.value).then(() => {
+        const original = copyBtn.textContent;
+        copyBtn.textContent = 'Copied!';
+        setTimeout(() => { copyBtn.textContent = original; }, 1500);
+      });
+    });
+
+    // Download
+    downloadBtn.addEventListener('click', () => {
+      const blob = new Blob([notepad.value], { type: 'text/plain' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'quickpad-' + new Date().toISOString().slice(0,10) + '.txt';
+      a.click();
+      URL.revokeObjectURL(url);
+    });
+
+    // Dark mode toggle
+    toggleDark.addEventListener('click', () => {
+      document.documentElement.classList.toggle('dark');
+    });
+
+    // Auto dark mode based on system preference
+    if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
+      document.documentElement.classList.add('dark');
+    }
+  </script>
+
+  <!-- Simple ad placeholder for future -->
+  <div id="adSlot" style="display:none;"></div>
+
+</body>
+</html>
